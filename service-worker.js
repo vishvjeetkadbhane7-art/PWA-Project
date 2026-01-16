@@ -1,4 +1,5 @@
-const CACHE_NAME = "portfolio-cache-v2";
+const CACHE_NAME = "pwa-cache-v2";
+
 
 const urlsToCache = [
   "./",
