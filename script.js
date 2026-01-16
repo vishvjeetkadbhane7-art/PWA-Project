@@ -35,6 +35,15 @@ elements.forEach(el => observer.observe(el));
     skillsObserver.observe(skillsGrid);
 })();
 
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker
+            .register("service-worker.js")
+            .then(() => console.log("Service Worker Registered"))
+            .catch(err => console.log("SW registration failed", err));
+    });
+}
+
 // Hide header on scroll down, show on scroll up
 (() => {
     const header = document.querySelector('header');
