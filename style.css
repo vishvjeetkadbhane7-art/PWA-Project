@@ -1,0 +1,332 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root{
+    --bg: #F7F9FC; /* soft off-white */
+    --surface: #FFFFFF; /* cards */
+    --muted: #F4F6F8;
+    --text: #333333; /* dark gray text */
+    --subtext: #55606a;
+    --primary: #4FB3B8; /* soft teal */
+    --accent: #F8D7E0; /* pastel peach */
+    --radius: 12px;
+    --shadow-soft: 0 8px 24px rgba(16,24,40,0.06);
+    --shadow-hover: 0 14px 40px rgba(16,24,40,0.08);
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* NAVBAR */
+header {
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(6px);
+    transition: transform 0.25s ease, background 0.25s ease;
+    z-index: 60;
+}
+
+header.hidden { transform: translateY(-100%); }
+
+.navbar {
+    max-width: 1100px;
+    margin: auto;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items:center;
+}
+
+.logo { color: var(--primary); font-weight:700; letter-spacing:0.2px }
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.22s ease, transform 0.18s ease;
+    padding: 0.4rem 0.6rem; border-radius:8px;
+}
+
+.nav-links a:hover { color: var(--primary); transform:translateY(-3px) }
+
+/* HERO */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 1rem;
+    min-height: 48vh;
+    gap: 1rem;
+}
+
+.btn{
+    display:inline-block;
+    padding:0.6rem 1rem;
+    background:var(--primary);
+    color:#fff;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    transition:transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s;
+    box-shadow: var(--shadow-soft);
+}
+.btn:hover{ transform: translateY(-4px); box-shadow: var(--shadow-hover) }
+.resume-btn{margin-top:0.9rem}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid rgba(79,179,184,0.14);
+    background: linear-gradient(180deg, var(--muted), transparent);
+    transition: transform 0.35s ease, box-shadow .35s ease;
+}
+
+.profile-img:hover { transform: scale(1.04); box-shadow: var(--shadow-hover) }
+
+.glow-text { text-shadow:none; color:var(--text) }
+
+/* SECTION */
+.section { max-width: 1000px; margin: auto; padding: 3rem 1rem }
+
+/* ABOUT ME */
+#about-me p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+    animation: aboutFade 1s ease forwards;
+}
+
+@keyframes aboutFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* CARD */
+.card {
+    background: var(--surface);
+    padding: 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    transition: transform 0.32s ease, box-shadow 0.32s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover) }
+
+/* SKILLS */
+.skills span {
+    display:inline-block; background:var(--muted); padding:0.56rem 1rem; margin:0.3rem; border-radius:999px; color:var(--text);
+}
+
+.skills span:hover { background: var(--primary); color: #fff; transform: translateY(-3px) }
+
+/* Skills grid (technical + soft skills) */
+.skills-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; align-items:stretch; margin-top:1rem }
+.skill{
+    background:var(--surface); border-radius:var(--radius); padding:0.9rem 0.8rem; text-align:center; display:flex; flex-direction:column; align-items:center; gap:0.6rem;
+    box-shadow: var(--shadow-soft); transition: transform .18s ease, box-shadow .18s ease;
+}
+.skill{
+    /* ensure starting hidden for scroll fade-up */
+}
+
+/* Fade-Up on Scroll (Option 1) */
+.skill { opacity: 0; transform: translateY(18px); transition: opacity 0.72s cubic-bezier(.2,.9,.2,1), transform 0.72s cubic-bezier(.2,.9,.2,1); }
+.skill.visible { opacity: 1; transform: translateY(0); }
+
+/* Option 4: Staggered Slide-In (bottom-left) */
+.skill.slide-in { opacity: 0; transform: translateY(28px) translateX(18px); transition: opacity 0.72s cubic-bezier(.2,.9,.2,1), transform 0.72s cubic-bezier(.2,.9,.2,1); }
+.skill.slide-in.visible { opacity: 1; transform: translateY(0) translateX(0); }
+.skill img{ width:30%; height:85px; object-fit:contain; border-radius:8px; display:block; transform-origin:center center; will-change:transform; }
+
+/* Icon Pop Animation (Option 3) */
+@keyframes iconPop {
+    0% { transform: scale(0.90) rotate(-2deg); }
+    60% { transform: scale(1.08) rotate(2deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Initial gentle pop on load with slight stagger for polish */
+.skills-grid .skill img {
+    animation: iconPop 480ms cubic-bezier(.2,.9,.3,1) both;
+}
+.skills-grid .skill:nth-child(1) img{ animation-delay: 0.06s }
+.skills-grid .skill:nth-child(2) img{ animation-delay: 0.12s }
+.skills-grid .skill:nth-child(3) img{ animation-delay: 0.18s }
+.skills-grid .skill:nth-child(4) img{ animation-delay: 0.24s }
+.skills-grid .skill:nth-child(5) img{ animation-delay: 0.30s }
+
+/* Hover interaction - subtle pop and lift */
+.skill:hover img{ transform: scale(1.03) rotate(0.5deg); transition: transform 260ms cubic-bezier(.2,.9,.3,1) }
+
+/* Accessible: reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .skills-grid .skill img,
+    .skill:hover img { animation: none !important; transition: none !important; transform: none !important }
+    .skill, .skill.visible { transition: none !important; transform: none !important; opacity: 1 !important }
+}
+
+/* Option 2: Hover Lift & Glow applied to all images */
+img {
+    transition: transform 280ms ease-in-out, box-shadow 280ms ease-in-out, filter 280ms ease-in-out;
+    will-change: transform, box-shadow, filter;
+    backface-visibility: hidden;
+}
+
+img:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 18px 40px rgba(79,179,184,0.12), 0 8px 20px rgba(248,215,224,0.06);
+    filter: saturate(1.02) contrast(1.02);
+}
+
+/* Slightly stronger effect for project and profile images */
+.project-card img:hover,
+.profile-img:hover,
+.skill img:hover {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: 0 20px 50px rgba(79,179,184,0.14), 0 10px 28px rgba(248,215,224,0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    img, .project-card img, .profile-img, .skill img { transform: none !important; transition: none !important; box-shadow: none !important }
+}
+
+/* Responsive & Mobile-friendly adjustments */
+html { font-size: 16px; }
+
+/* Large tablets / small desktops */
+@media (max-width: 1024px) {
+    .navbar { padding: 0.75rem }
+    .section { padding: 2.25rem 1rem }
+    .profile-img { width: 120px; height:120px }
+    .project-card img { height: 150px }
+}
+
+/* Mobile: single-column layouts, touch-friendly targets */
+@media (max-width: 768px) {
+    html { font-size: 15px }
+    body { -webkit-text-size-adjust: 100%; }
+    .hero { padding: 2.4rem 1rem }
+    .profile-img { width: 110px; height:110px }
+    .logo { font-size: 1.05rem }
+    h2 { font-size: 1.25rem }
+    .section { padding: 1.6rem 0.8rem }
+    .card { padding: 0.9rem }
+    .projects-grid { gap: 1rem }
+    .project-card img { height: 130px }
+    .projects-grid { grid-template-columns: 1fr }
+    .skills-grid { grid-template-columns: 1fr }
+    .nav-links.open { right: 0.5rem; left: 0.5rem; top:64px }
+    .nav-links.open a { padding: 0.9rem 1rem; font-size: 1rem }
+    .btn { display:block; width:100%; text-align:center }
+}
+
+/* Tiny screens */
+@media (max-width: 420px) {
+    html { font-size: 14px }
+    .profile-img { width: 96px; height:96px }
+    .hero { padding: 1.8rem 0.6rem }
+    .nav-links.open { top:56px }
+}
+
+/* Disable hover effects on touch devices where appropriate */
+@media (hover: none) {
+    img:hover, .project-card img:hover, .profile-img:hover, .skill:hover img, .btn:hover, .nav-links a:hover { transform: none !important; box-shadow: none !important; filter: none !important }
+}
+
+/* Ensure images and videos are fluid */
+img, picture, video { max-width: 100%; height: auto; display: block }
+
+/* Ensure focus styles for accessibility on small devices */
+a:focus, button:focus { outline: 3px solid rgba(79,179,184,0.14); outline-offset: 4px }
+.skill span{ color:var(--text); font-weight:700; font-size:1.05rem; margin-top:0.6rem }
+.skill:hover{ transform: translateY(-6px); box-shadow: var(--shadow-hover) }
+
+/* Soft skills bar (below technical skills) */
+/* soft skills removed */
+
+/* PROJECTS */
+.projects-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:2rem }
+.project-card { border-radius: var(--radius); overflow:hidden; background:var(--surface); box-shadow: var(--shadow-soft); transition: transform .22s ease, box-shadow .22s ease }
+.project-card img{ width:100%; height:170px; object-fit:cover; display:block }
+.project-card img{ border-radius:8px 8px 0 0 }
+.project-card:hover img{ transform: scale(1.05) }
+.project-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow-hover) }
+.project-card h3, .project-card p, .project-card small{ padding:0.8rem }
+
+/* FOOTER */
+footer { text-align:center; padding:1rem; background:transparent; color:var(--subtext) }
+
+/* ANIMATIONS */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.9s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide-left {
+    animation: slideLeft 1s ease forwards;
+}
+
+.slide-right {
+    animation: slideRight 1s ease forwards;
+}
+
+.zoom {
+    animation: zoomIn 1s ease forwards;
+}
+
+@keyframes slideLeft {
+    from { transform: translateX(-40px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideRight {
+    from { transform: translateX(40px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .nav-links{display:none}
+    .menu-toggle{ display:flex; background:transparent; border:none; gap:6px; width:36px; height:28px; align-items:center; justify-content:center; cursor:pointer }
+    .menu-toggle span{ display:block; height:3px; width:100%; background:var(--text); border-radius:2px; transition: transform .2s, opacity .2s }
+
+    .nav-links.open{
+        display:flex; position:absolute; top:64px; right:1rem; flex-direction:column; background:var(--surface); padding:0.75rem 1rem; gap:0.5rem; border-radius:10px; box-shadow: var(--shadow-hover)
+    }
+}
